@@ -93,8 +93,9 @@ window.PORTFOLIO_DATA = {
       "medium": "Blender · Human Generator · Mixamo",
       "image": "assets/Lucia_Hero.png",
       "staticHero": true,
-      "video": "assets/Leap.mp4",
-      "hoverVideo": "assets/Leap.mp4",
+      "video": "assets/Leap_Animation.mp4",
+      "hoverVideo": "assets/Leap_Animation.mp4",
+      "artworkVideo": "assets/Leap_Animation.mp4",
       "art": "video",
       "comparison": {
         "final": "assets/Leap.mp4",

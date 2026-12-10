@@ -322,7 +322,7 @@
       const source = selfPoster.querySelector('source');
       source?.addEventListener('error', () => card.classList.add('video-preview-unavailable'));
     }
-    card.addEventListener('click', () => { if (project.comparison) window.location.href = `projects/${encodeURIComponent(project.id)}/index.html`; else openProject(project); });
+    card.addEventListener('click', () => { if (project.comparison && !project.artworkVideo) window.location.href = `projects/${encodeURIComponent(project.id)}/index.html`; else openProject(project); });
     card.addEventListener('pointerenter', event => {if (event.pointerType === 'mouse') startPreview(card);});
     card.addEventListener('pointerleave', stopPreview);
     // Keep preview still when keyboard focusing; activation opens the media player.
@@ -440,6 +440,11 @@
       ? 'Temporary conceptual art. Original renders and process material will be added during the content pass.'
       : 'Selected original project media. Expanded breakdowns and credits will be added in the next phase.';
     dlg.showModal();
+    // The standalone showcase is distinct from the synchronized comparison.
+    if (project.artworkVideo) {
+      const video = dialogArt.querySelector('video');
+      if (video) { video.muted = true; video.loop = true; video.play().catch(() => {}); }
+    }
   }
   function closeProject() {
     const dialogVideo = $('#dialog-art video');

@@ -426,7 +426,9 @@
     const feature = window.PORTFOLIO_DATA?.projectFeatures?.[id];
     root.innerHTML = id === 'samurai' ? samuraiProject(galleryProject) : (feature ? enhancedProject(galleryProject, feature) : genericProject(galleryProject));
     initProjectNeighbours(root);
-    initMediaViewer(root, {kind: !galleryProject.staticHero && (galleryProject.heroVideo || galleryProject.video) ? 'video' : 'image', src: galleryProject.staticHero ? galleryProject.image : (galleryProject.heroVideo || galleryProject.video || galleryProject.image), title:galleryProject.title});
+    // A static title card may still open a separate motion showcase in the viewer.
+    const viewerVideo = galleryProject.artworkVideo || (!galleryProject.staticHero && (galleryProject.heroVideo || galleryProject.video));
+    initMediaViewer(root, {kind: viewerVideo ? 'video' : 'image', src: viewerVideo || galleryProject.image, title:galleryProject.title});
     initStillGalleries(root);
     initVideoComparison(root);
     const yearEl = document.getElementById('case-year'); if (yearEl) yearEl.textContent = String(new Date().getFullYear());

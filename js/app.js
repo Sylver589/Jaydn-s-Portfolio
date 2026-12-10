@@ -322,7 +322,7 @@
       const source = selfPoster.querySelector('source');
       source?.addEventListener('error', () => card.classList.add('video-preview-unavailable'));
     }
-    card.addEventListener('click', () => openProject(project));
+    card.addEventListener('click', () => { if (project.comparison) window.location.href = `projects/${encodeURIComponent(project.id)}/index.html`; else openProject(project); });
     card.addEventListener('pointerenter', event => {if (event.pointerType === 'mouse') startPreview(card);});
     card.addEventListener('pointerleave', stopPreview);
     // Keep preview still when keyboard focusing; activation opens the media player.
@@ -334,7 +334,11 @@
     const filtered = data.projects.filter(p => activeFilter === 'All' || p.disciplines.includes(activeFilter) || p.collection === activeFilter);
     // Select four distinct specialties for the unfiltered homepage rather than
     // repeating the same four visuals that already appear in the hero carousel.
-    const homeSelection = ['neylith', 'scientist-monkeys', 'locomotion', 'titans'];
+    const homeSelection = ['neylith', 'scientist-monkeys', 'locomotion', 'lucia'];
+    if (activeFilter === 'VFX & Simulation') {
+      const order = ['lucia','nari-room','ruins','garment-motion','cosmic'];
+      filtered.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+    }
     const featured = activeFilter === 'All'
       ? homeSelection.map(id => filtered.find(p => p.id === id)).filter(Boolean)
       : filtered.slice(0, 4);
@@ -356,13 +360,13 @@
   }
 
   const filterRow = $('#portfolio-filters');
-  const sylverFilter = document.createElement('button');
-  sylverFilter.className = 'filter-button';
-  sylverFilter.dataset.filter = 'Sylver Soul';
-  sylverFilter.type = 'button';
-  sylverFilter.textContent = 'Sylver Soul';
-  sylverFilter.setAttribute('aria-pressed','false');
-  filterRow.append(sylverFilter);
+  const simulationFilter = document.createElement('button');
+  simulationFilter.className = 'filter-button';
+  simulationFilter.dataset.filter = 'VFX & Simulation';
+  simulationFilter.type = 'button';
+  simulationFilter.textContent = 'VFX & Simulation';
+  simulationFilter.setAttribute('aria-pressed','false');
+  filterRow.append(simulationFilter);
   const galleryCount = document.createElement('span');
   galleryCount.id = 'gallery-count';
   galleryCount.className = 'gallery-count';

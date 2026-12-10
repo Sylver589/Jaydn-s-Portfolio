@@ -39,7 +39,7 @@
   // Poster imagery and motion are full-bleed in the project hero, like the homepage.
   // The videos below remain independently playable after scrolling.
   const heroMedia = (entry) => {
-    const videoSrc = entry.heroVideo || entry.video || entry.media?.[0]?.src;
+    const videoSrc = entry.staticHero ? null : (entry.heroVideo || entry.video || entry.media?.[0]?.src);
     const poster = entry.image ? ` poster="${escapeHtml(asset(entry.image))}"` : '';
     if (videoSrc) return `<video class="case-hero-motion generic-hero-media" autoplay muted loop playsinline preload="metadata"${poster} aria-label="Background motion preview of ${escapeHtml(entry.title)}"><source src="${escapeHtml(asset(videoSrc))}" type="video/mp4"></video>`;
     if (entry.image) return `<img class="generic-hero-media" src="${escapeHtml(asset(entry.image))}" alt="" decoding="async" fetchpriority="high">`;
@@ -244,19 +244,71 @@
       // A native scrollable strip also supports touch swipe and trackpad scrolling.
     });
   }
+  // Synchronized split-screen comparison: both sources share the same frame size and duration.
+  const comparisonPanel = (c) => `<div class="case-media-frame compare-frame" data-video-comparison><div class="compare-stage" style="--split:50%">
+    <video class="compare-before" muted playsinline preload="auto" poster="${escapeHtml(asset(c.beforePoster))}" aria-label="Viewport animation"><source src="${escapeHtml(asset(c.before))}" type="video/mp4"></video>
+    <video class="compare-final" muted playsinline preload="auto" poster="${escapeHtml(asset(c.poster))}" aria-label="Final animation"><source src="${escapeHtml(asset(c.final))}" type="video/mp4"></video>
+    <span class="compare-label compare-label-final">AFTER · FINAL</span><span class="compare-label compare-label-before">BEFORE · VIEWPORT</span>
+    <div class="compare-divider" aria-hidden="true"><span>‹ ›</span></div>
+    <input class="compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Reveal final render on the left and viewport on the right">
+    </div><div class="compare-toolbar"><button class="compare-play" type="button">Play both ▶</button><button class="compare-restart" type="button">Restart ↺</button><span class="compare-status" role="status">Drag the divider while the animation plays.</span></div>
+    <div class="case-media-caption"><div><h3>One motion. Two perspectives.</h3><p>Final render on the left; technical viewport on the right. Drag to reveal either version. Both clips loop together.</p></div><span class="case-media-id">SYNCHRONIZED COMPARISON</span></div>
+    <p class="compare-error" hidden role="status">A comparison video could not load. Check that both MP4 files are in the assets folder.</p></div>`;
+  function initVideoComparison(container) {
+    container.querySelectorAll('[data-video-comparison]').forEach(panel => {
+      const stage=panel.querySelector('.compare-stage'), range=panel.querySelector('.compare-range');
+      const final=panel.querySelector('.compare-final'), before=panel.querySelector('.compare-before');
+      const play=panel.querySelector('.compare-play'), restart=panel.querySelector('.compare-restart'), status=panel.querySelector('.compare-status');
+      const error=panel.querySelector('.compare-error');
+      let wanted=false, pending=false, epoch=0, raf=0;
+      const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+      function reveal(){stage.style.setProperty('--split',`${range.value}%`);range.setAttribute('aria-valuetext',`${range.value}% final render`);}
+      range.addEventListener('input',reveal); reveal();
+      function stop(){epoch++;wanted=false;pending=false;cancelAnimationFrame(raf);final.pause();before.pause();play.textContent='Play both ▶';play.setAttribute('aria-pressed','false');}
+      function ready(){return final.readyState>=2 && before.readyState>=2;}
+      function sync(){
+        if(!wanted) return;
+        if(!ready()){final.pause();before.pause();status.textContent='Buffering both clips…';return;}
+        if(final.ended || before.ended || final.currentTime>=Math.min(final.duration,before.duration)-.02){final.currentTime=0;before.currentTime=0;}
+        if(Math.abs(final.currentTime-before.currentTime)>.045 && !before.seeking) before.currentTime=final.currentTime;
+        if(final.paused || before.paused){start();return;}
+        raf=requestAnimationFrame(sync);
+      }
+      async function start(){
+        if(!wanted || pending || !ready())return;
+        pending=true;const token=++epoch;cancelAnimationFrame(raf);
+        if(final.ended || before.ended){final.currentTime=0;before.currentTime=0;}
+        else if(Math.abs(final.currentTime-before.currentTime)>.015)before.currentTime=final.currentTime;
+        try{await Promise.all([final.play(),before.play()]);if(token!==epoch || !wanted)return;status.textContent='Drag the divider while the animation plays.';raf=requestAnimationFrame(sync);}
+        catch(e){if(token===epoch){stop();status.textContent='Press Play both to start the comparison.';}}
+        finally{if(token===epoch)pending=false;}
+      }
+      function requestPlay(){wanted=true;play.textContent='Pause both Ⅱ';play.setAttribute('aria-pressed','true');if(!ready())status.textContent='Loading both clips…';start();}
+      play.addEventListener('click',()=>wanted?stop():requestPlay());
+      restart.addEventListener('click',()=>{final.currentTime=0;before.currentTime=0;if(wanted)start();});
+      [final,before].forEach(v=>{
+        v.addEventListener('canplay',()=>{if(wanted && (final.paused || before.paused))start();});
+        v.addEventListener('waiting',()=>{if(wanted){cancelAnimationFrame(raf);final.pause();before.pause();status.textContent='Buffering both clips…';}});
+        v.addEventListener('ended',()=>{if(wanted){final.currentTime=0;before.currentTime=0;start();}});
+        const failed=()=>{stop();error.hidden=false;};v.addEventListener('error',failed);v.querySelector('source')?.addEventListener('error',failed);
+      });
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+      if('IntersectionObserver' in window){let entered=false;const obs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){if(!entered && !motion.matches){entered=true;requestPlay();}}else if(entered || wanted)stop();},{threshold:.25});obs.observe(stage);}
+    });
+  }
   const genericProject = (entry) => {
     let sectionNumber=1;
     const number=()=>String(++sectionNumber).padStart(2,'0');
     const omitDuplicateHero = entry.id === 'sky-jellies';
-    const role = entry.roleIntro ? `<section class="case-section" id="project-role"><div class="case-section-topline"><span>${number()} / MY ROLE</span><small>Selected creative contributions · Collaborative production</small></div><div class="generic-intro"><h2>My <em>contribution.</em></h2><p>${escapeHtml(entry.roleIntro)}</p></div></section>` : '';
-    const primary = entry.video && !omitDuplicateHero ? `<section class="case-section" id="project-full-presentation"><div class="case-section-topline"><span>${number()} / FULL PRESENTATION</span><small>Play the original recording</small></div>${videoPanel({title:entry.title,label:'PROJECT MEDIA',src:entry.video,caption:'Original project media with full playback controls.'})}</section>` : '';
+    const role = entry.roleIntro ? `<section class="case-section" id="project-role"><div class="case-section-topline"><span>${entry.comparison ? (sectionNumber++, '03') : number()} / MY ROLE</span><small>Selected creative contributions</small></div><div class="generic-intro"><h2>My <em>contribution.</em></h2><p>${escapeHtml(entry.roleIntro)}</p></div></section>` : '';
+    const primary = entry.comparison ? `<section class="case-section" id="project-full-presentation"><div class="case-section-topline"><span>${entry.roleIntro ? (sectionNumber++, '02') : number()} / MOTION & SIMULATION</span><small>Interactive before / after</small></div>${comparisonPanel(entry.comparison)}</section>` : entry.video && !omitDuplicateHero ? `<section class="case-section" id="project-full-presentation"><div class="case-section-topline"><span>${number()} / FULL PRESENTATION</span><small>Play the original recording</small></div>${videoPanel({title:entry.title,label:'PROJECT MEDIA',src:entry.video,caption:'Original project media with full playback controls.'})}</section>` : '';
     const extras = (entry.supportingVideos || []).map(m=>`<article class="case-section"><div class="case-section-topline"><span>${number()} / ADDITIONAL DEMONSTRATION</span><small>${escapeHtml(m.title)}</small></div>${videoPanel({title:m.title,label:'SUPPORTING MEDIA',src:m.src,caption:m.caption || m.note || 'Additional production footage for this project.'})}</article>`).join('');
     const gallery=stillGallery(entry,number());
     const focus=escapeHtml(entry.heroFocus || entry.focus || '60% center');
-    const secondaryJump=entry.video && !omitDuplicateHero ? '<a href="#project-full-presentation" class="generic-jump">Play full video ↗</a>' : (entry.supportingVideos?.length ? '<a href="#project-stills" class="generic-jump">Explore the gallery ↗</a>' : '');
-    return `<section class="generic-hero full-bleed-project" style="--project-focus:${focus};" data-media-fit="${entry.imageFit === 'contain' ? 'contain' : 'cover'}"><div class="generic-hero-art">${heroMedia(entry)}</div>${heroPreviewTrigger(entry.title)}<div class="generic-hero-copy"><p class="case-kicker">PROJECT / ${escapeHtml(entry.subtitle)}</p><h1>${escapeHtml(entry.title)}</h1><p>${escapeHtml(entry.teaser)}</p><div class="generic-hero-actions"><a href="#project-details" class="generic-jump">Explore the work ↓</a>${secondaryJump}</div></div>${entry.video ? '<button class="case-motion-toggle" type="button" aria-label="Pause background animation" aria-pressed="true">Pause motion Ⅱ</button><p class="case-video-warning" hidden role="status">Background preview unavailable. Use the artwork viewer.</p>' : ''}</section>
-      <section class="case-section generic-details" id="project-details"><div class="case-section-topline"><span>01 / PROJECT OVERVIEW</span><small>${escapeHtml(entry.medium)}</small></div><div class="generic-intro"><h2>Inside the <em>project.</em></h2><div><p>${escapeHtml(entry.description)}</p><div class="case-tags">${(entry.disciplines||[]).map(t=>`<span>${escapeHtml(t)}</span>`).join('')}</div><p class="generic-collection">${escapeHtml(entry.collection)} · Further renders and process breakdowns will be added as they are curated.</p></div></div></section>
-      ${role}${primary}${extras}${gallery}<section class="case-end"><div><p class="case-kicker">KEEP EXPLORING</p><h2>More to <em>discover.</em></h2></div><a class="case-back" href="../../work/index.html">← All work</a></section>`;
+    const secondaryJump=entry.video && !omitDuplicateHero ? '<a href="#project-full-presentation" class="generic-jump">Explore motion ↗</a>' : (entry.supportingVideos?.length ? '<a href="#project-stills" class="generic-jump">Explore the gallery ↗</a>' : '');
+    return `<section class="generic-hero full-bleed-project" style="--project-focus:${focus};" data-media-fit="${entry.imageFit === 'contain' ? 'contain' : 'cover'}"><div class="generic-hero-art">${heroMedia(entry)}</div>${heroPreviewTrigger(entry.title)}<div class="generic-hero-copy"><p class="case-kicker">PROJECT / ${escapeHtml(entry.subtitle)}</p><h1>${escapeHtml(entry.title)}</h1><p>${escapeHtml(entry.teaser)}</p><div class="generic-hero-actions"><a href="#project-details" class="generic-jump">Explore the work ↓</a>${secondaryJump}</div></div>${entry.video && !entry.staticHero ? '<button class="case-motion-toggle" type="button" aria-label="Pause background animation" aria-pressed="true">Pause motion Ⅱ</button><p class="case-video-warning" hidden role="status">Background preview unavailable. Use the artwork viewer.</p>' : ''}</section>
+      <section class="case-section generic-details" id="project-details"><div class="case-section-topline"><span>01 / PROJECT OVERVIEW</span><small>${escapeHtml(entry.medium)}</small></div><div class="generic-intro"><h2>Inside the <em>project.</em></h2><div><p>${escapeHtml(entry.description)}</p><div class="case-tags">${(entry.disciplines||[]).map(t=>`<span>${escapeHtml(t)}</span>`).join('')}</div><p class="generic-collection">${escapeHtml(entry.collection)}${entry.comparison ? ' · Technical visualization study' : ' · Further renders and process breakdowns will be added as they are curated.'}</p></div></div></section>
+      ${entry.comparison ? primary + role : role + primary}${extras}${gallery}<section class="case-end"><div><p class="case-kicker">KEEP EXPLORING</p><h2>More to <em>discover.</em></h2></div><a class="case-back" href="../../work/index.html">← All work</a></section>`;
   };
   // Extended case studies share the cinematic page shell with generic projects,
   // but provide a single-switch media library and project-specific context.
@@ -270,7 +322,7 @@
     const first = feature.clips?.[0];
     const hero = `<section class="generic-hero full-bleed-project" style="--project-focus:${focus};" data-media-fit="${entry.imageFit === 'contain' ? 'contain' : 'cover'}"><div class="generic-hero-art">${heroMedia(entry)}</div>${heroPreviewTrigger(entry.title)}
       <div class="generic-hero-copy"><p class="case-kicker">PROJECT / ${escapeHtml(entry.subtitle)}</p><h1>${escapeHtml(entry.title)}</h1><p>${escapeHtml(entry.teaser)}</p><div class="generic-hero-actions"><a href="#project-details" class="generic-jump">Explore the work ↓</a><a href="#project-motion-library" class="generic-jump">Explore the clips ↗</a></div></div>
-      ${entry.video ? '<button class="case-motion-toggle" type="button" aria-label="Pause background animation" aria-pressed="true">Pause motion Ⅱ</button><p class="case-video-warning" hidden role="status">Background preview unavailable. Use the full player below.</p>' : ''}</section>`;
+      ${entry.video && !entry.staticHero ? '<button class="case-motion-toggle" type="button" aria-label="Pause background animation" aria-pressed="true">Pause motion Ⅱ</button><p class="case-video-warning" hidden role="status">Background preview unavailable. Use the full player below.</p>' : ''}</section>`;
     const overview = `<section class="case-section feature-opening" id="project-details"><div class="case-section-topline"><span>01 / ABOUT THE PROJECT</span><small>${escapeHtml(entry.medium)}</small></div>
         <div class="feature-intro-grid"><div><p class="case-kicker">${escapeHtml(feature.eyebrow)}</p><h2>${escapeHtml(feature.heading)}</h2><div class="case-tags">${(entry.disciplines||[]).map(x=>`<span>${escapeHtml(x)}</span>`).join('')}</div></div><p>${escapeHtml(feature.intro)}</p></div>
       </section>`;
@@ -374,8 +426,9 @@
     const feature = window.PORTFOLIO_DATA?.projectFeatures?.[id];
     root.innerHTML = id === 'samurai' ? samuraiProject(galleryProject) : (feature ? enhancedProject(galleryProject, feature) : genericProject(galleryProject));
     initProjectNeighbours(root);
-    initMediaViewer(root, {kind: (galleryProject.heroVideo || galleryProject.video) ? 'video' : 'image', src: galleryProject.heroVideo || galleryProject.video || galleryProject.image, title:galleryProject.title});
+    initMediaViewer(root, {kind: !galleryProject.staticHero && (galleryProject.heroVideo || galleryProject.video) ? 'video' : 'image', src: galleryProject.staticHero ? galleryProject.image : (galleryProject.heroVideo || galleryProject.video || galleryProject.image), title:galleryProject.title});
     initStillGalleries(root);
+    initVideoComparison(root);
     const yearEl = document.getElementById('case-year'); if (yearEl) yearEl.textContent = String(new Date().getFullYear());
     initHeroMotion(root);
     if (feature) initializeClipLibrary(root, feature);

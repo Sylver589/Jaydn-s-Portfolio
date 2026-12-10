@@ -6,7 +6,7 @@
   if (!grid || !controls) return;
   const projects = [ ...(data.projects || []), ...Object.entries(data.caseStudies || {}).map(([id, p])=>({id,title:p.title,subtitle:p.kicker,teaser:p.subtitle,disciplines:p.disciplines || [],collection:'Independent Work',medium:'3D adaptation',art:'video',video:p.media?.[0]?.src,previewTime:1.5,isCaseStudy:true})) ];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const categories = ['All work','Character Art','Technical Art','Environments & VFX','Animation','Stylized Prop Art','Sylver Soul'];
+  const categories = ['All work','Character Art','Technical Art','Environments','Animation','Stylized Prop Art','VFX & Simulation'];
   let selected = 'All work';
   function media(item){
     if (item.image) return `<img src="../${esc(item.image)}" alt="" loading="lazy" decoding="async">`;

@@ -78,6 +78,90 @@ window.PORTFOLIO_DATA = {
   // 'layout' controls the editorial desktop grid; filtered results auto-reflow.
   projects: [
     {
+      "id": "lucia",
+      "title": "Lucia",
+      "subtitle": "Human Avatar · Garment Simulation",
+      "teaser": "Realistic human motion, dynamic fabric, and the systems beneath the render.",
+      "description": "A realistic human avatar study exploring skeletal animation, garment fitting and dynamic cloth behavior during a high-energy leap. The synchronized comparison presents the finished cinematic and its technical viewport render, making fabric deformation and character articulation easier to inspect. The base avatar and motion capture are sourced from Human Generator and Mixamo, respectively.",
+      "disciplines": [
+        "Character Art",
+        "Technical Art",
+        "Animation",
+        "VFX & Simulation"
+      ],
+      "collection": "Independent Work",
+      "medium": "Blender · Human Generator · Mixamo",
+      "image": "assets/Lucia_Hero.png",
+      "staticHero": true,
+      "video": "assets/Leap.mp4",
+      "hoverVideo": "assets/Leap.mp4",
+      "art": "video",
+      "comparison": {
+        "final": "assets/Leap.mp4",
+        "before": "assets/Leap_Blockout.mp4",
+        "poster": "assets/Lucia_Hero.png",
+        "beforePoster": "assets/Lucia_Leap_Wireframe.webp"
+      },
+      "mediaLabel": "HUMAN AVATAR / CLOTH PHYSICS",
+      "visualStatus": "original",
+      "layout": "companion",
+      "focus": "center center",
+      "galleryTitle": "Under the surface.",
+      "galleryIntro": "Compare the finished avatar, garment geometry and dynamic deformation. The base avatar topology is supplied by Human Generator.",
+      "galleryImages": [
+        {
+          "src": "assets/Lucia_Leap_Wireframe.webp",
+          "title": "Dynamic deformation"
+        },
+        {
+          "src": "assets/Lucia_Avatar.webp",
+          "title": "Avatar & garment fit"
+        },
+        {
+          "src": "assets/Lucia_Avatar_Wireframe.webp",
+          "title": "Avatar & garment mesh"
+        },
+        {
+          "src": "assets/Lucia_Portrait.webp",
+          "title": "Facial detail"
+        },
+        {
+          "src": "assets/Lucia_Portrait_Final.webp",
+          "title": "Finished portrait"
+        },
+        {
+          "src": "assets/Lucia_Face_Wireframe.webp",
+          "title": "Facial mesh"
+        },
+        {
+          "src": "assets/Lucia_Garment_Detail.webp",
+          "title": "Garment surface & seams"
+        }
+      ]
+    },
+    {
+      "id": "garment-motion",
+      "title": "Garment Motion Study",
+      "subtitle": "Character Cloth · Simulation",
+      "teaser": "Fabric deformation in motion.",
+      "description": "A short rendered study of dynamic clothing on a human character, highlighting changes in fabric shape during movement.",
+      "disciplines": [
+        "VFX & Simulation",
+        "Animation",
+        "Technical Art"
+      ],
+      "collection": "Independent Work",
+      "medium": "Cloth simulation · Rendered motion",
+      "image": "assets/Garment_Motion_Study.png",
+      "video": "assets/Garment_Motion_Study.mp4",
+      "hoverVideo": "assets/Garment_Motion_Study.mp4",
+      "art": "video",
+      "mediaLabel": "CLOTH SIMULATION",
+      "visualStatus": "original",
+      "layout": "companion",
+      "focus": "center center"
+    },
+    {
       id: 'neylith',
       title: 'Neylith', subtitle: 'Original Creature Design',
       teaser: 'A creature caught between motion and myth.',
@@ -93,7 +177,7 @@ window.PORTFOLIO_DATA = {
       title: 'Galactic Visual Development', subtitle: 'Sylver Soul · Environments & VFX',
       teaser: 'Light, scale, and the unknown.',
       description: 'A cosmic visual-effects study using light, motion, and contrast to communicate the immensity of an imagined celestial environment.',
-      disciplines: ['Environments & VFX', 'Animation'], collection: 'Sylver Soul',
+      disciplines: ['Environments', 'Animation', 'VFX & Simulation'], collection: 'Sylver Soul',
       medium: 'Cinematic VFX · Motion',
       image: 'assets/Galaxy.png', video: 'assets/Galaxy_OG.mp4', hoverVideo: 'assets/Galaxy_OG.mp4', art: 'video',
       mediaLabel: 'MOTION STUDY', visualStatus: 'original', layout: 'companion',
@@ -127,9 +211,13 @@ window.PORTFOLIO_DATA = {
       title: 'Runic Ruins', subtitle: 'Cinematic Environment & VFX',
       teaser: 'A glimpse into a forgotten place.',
       description: 'An atmospheric cinematic environment presented through lighting, environmental silhouettes, and animated effects. The video conveys a sense of exploration and narrative discovery.',
-      disciplines: ['Environments & VFX', 'Animation'], collection: 'Independent Work',
+      disciplines: ['Environments', 'Animation', 'VFX & Simulation'], collection: 'Independent Work',
       medium: 'Environment · Cinematic animation',
       image: 'assets/D&D_Intro.V4-poster.png', video: 'assets/D&D_Intro.V4.mp4', hoverVideo: 'assets/D&D_Intro.V4.mp4', art: 'video',
+      supportingVideos: [
+        { title: 'Wisp — finished visualization', src: 'assets/D&D_Wisp1.mp4', caption: 'Rendered environmental animation combining atmospheric effects and dynamic cloth.' },
+        { title: 'Wisp — viewport breakdown', src: 'assets/D&D_Intro_Unrendered.mp4', caption: 'Unrendered companion footage showing the scene and hanging fabric in motion.' }
+      ],
       mediaLabel: 'CINEMATIC MOTION', visualStatus: 'original', layout: 'lead',
       focus: 'center center'
     },
@@ -161,8 +249,8 @@ window.PORTFOLIO_DATA = {
       id: 'nari-room',
       title: 'Nari — Room Breakdown', subtitle: 'Environment Art · Scene Breakdown',
       teaser: 'From finished atmosphere to the construction beneath it.',
-      description: 'A room study that first presents its atmospheric final render, then reveals the scene elements and staging behind the composition. The breakdown offers a closer look at how the environment is assembled.',
-      disciplines: ['Environments & VFX', 'Animation'], collection: 'Environment Studies',
+      description: 'A room study that first presents its atmospheric final render, then reveals the scene elements and staging behind the composition. The breakdown offers a closer look at how the environment is assembled, including dynamic bedding and environmental cloth.',
+      disciplines: ['Environments', 'Animation', 'VFX & Simulation'], collection: 'Environment Studies',
       medium: 'Environment design · Render-to-viewport breakdown',
       art: 'video', video: 'assets/Nari_Room_Breakdown.mp4', hoverVideo: 'assets/Nari_Room_Breakdown.mp4',
       previewTime: 1.2, mediaLabel: 'ENVIRONMENT BREAKDOWN', visualStatus: 'original', layout: 'lead', focus: 'center center'
@@ -190,7 +278,7 @@ window.PORTFOLIO_DATA = {
       title: 'Sky Jellies', subtitle: 'Game Production · Characters & World Assets',
       teaser: 'An entire little world of strange creatures, expressive forms, and bright environments.',
       description: 'A selection of stylized character, creature, and environment asset work produced for Sky Jellies during my collaboration with the P1 Gaming team. This project brings together playful character silhouettes, the astronaut turntable, a drone presentation, and development imagery for the game’s world.',
-      disciplines: ['Character Art', 'Environments & VFX', 'Animation'], collection: 'Game Projects',
+      disciplines: ['Character Art', 'Environments', 'Animation'], collection: 'Game Projects',
       medium: 'Team game project · Character, creature and environment assets',
       roleIntro: 'My work on Sky Jellies involved producing stylized 3D content for its cast and game world, including selected creature and character assets and environmental pieces. The astronaut and drone presentations, together with these development stills, show the breadth of the game-art work. Sky Jellies was a team production; this page documents my contributions rather than claiming the entire game.',
       art: 'video', video: 'assets/Astronaut_Turntable.mp4', hoverVideo: 'assets/Astronaut_Turntable.mp4',

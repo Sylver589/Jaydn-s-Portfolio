@@ -28,7 +28,7 @@
     if (index<0 || library.length<2) return;
     const prev=library[(index - 1 + library.length) % library.length];
     const next=library[(index + 1) % library.length];
-    const dest=item=>`../../projects/${encodeURIComponent(item.hrefId || item.id)}/index.html`;
+    const dest=item=>`../../projects/${encodeURIComponent(item.hrefId || item.id)}/`;
     const nav=document.createElement('nav');
     nav.className='case-project-neighbours';
     nav.setAttribute('aria-label','Browse other projects');
@@ -308,7 +308,7 @@
     const secondaryJump=entry.video && !omitDuplicateHero ? '<a href="#project-full-presentation" class="generic-jump">Explore motion ↗</a>' : (entry.supportingVideos?.length ? '<a href="#project-stills" class="generic-jump">Explore the gallery ↗</a>' : '');
     return `<section class="generic-hero full-bleed-project" style="--project-focus:${focus};" data-media-fit="${entry.imageFit === 'contain' ? 'contain' : 'cover'}"><div class="generic-hero-art">${heroMedia(entry)}</div>${heroPreviewTrigger(entry.title)}<div class="generic-hero-copy"><p class="case-kicker">PROJECT / ${escapeHtml(entry.subtitle)}</p><h1>${escapeHtml(entry.title)}</h1><p>${escapeHtml(entry.teaser)}</p><div class="generic-hero-actions"><a href="#project-details" class="generic-jump">Explore the work ↓</a>${secondaryJump}</div></div>${entry.video && !entry.staticHero ? '<button class="case-motion-toggle" type="button" aria-label="Pause background animation" aria-pressed="true">Pause motion Ⅱ</button><p class="case-video-warning" hidden role="status">Background preview unavailable. Use the artwork viewer.</p>' : ''}</section>
       <section class="case-section generic-details" id="project-details"><div class="case-section-topline"><span>01 / PROJECT OVERVIEW</span><small>${escapeHtml(entry.medium)}</small></div><div class="generic-intro"><h2>Inside the <em>project.</em></h2><div><p>${escapeHtml(entry.description)}</p><div class="case-tags">${(entry.disciplines||[]).map(t=>`<span>${escapeHtml(t)}</span>`).join('')}</div><p class="generic-collection">${escapeHtml(entry.collection)}${entry.comparison ? ' · Technical visualization study' : ' · Further renders and process breakdowns will be added as they are curated.'}</p></div></div></section>
-      ${entry.comparison ? primary + role : role + primary}${extras}${gallery}<section class="case-end"><div><p class="case-kicker">KEEP EXPLORING</p><h2>More to <em>discover.</em></h2></div><a class="case-back" href="../../work/index.html">← All work</a></section>`;
+      ${entry.comparison ? primary + role : role + primary}${extras}${gallery}<section class="case-end"><div><p class="case-kicker">KEEP EXPLORING</p><h2>More to <em>discover.</em></h2></div><a class="case-back" href="../../work/">← All work</a></section>`;
   };
   // Extended case studies share the cinematic page shell with generic projects,
   // but provide a single-switch media library and project-specific context.
@@ -341,7 +341,7 @@
     const process = cards ? `<section class="case-section feature-process"><div class="case-section-topline"><span>${feature.roleIntro ? '05' : '04'} / CREATIVE & TECHNICAL FOCUS</span><small>The ideas behind the work</small></div>
         <div class="feature-process-grid">${cards}</div>${feature.futureNote ? `<p class="feature-future">${escapeHtml(feature.futureNote)}</p>` : ''}</section>` : '';
     return `${hero}${overview}${presentation}${library}${role}${gameplay}${process}${stillGallery(entry,feature.roleIntro?'06':'05')}
-      <section class="case-end"><div><p class="case-kicker">KEEP EXPLORING</p><h2>More to <em>discover.</em></h2></div><a class="case-back" href="../../work/index.html">← All work</a></section>`;
+      <section class="case-end"><div><p class="case-kicker">KEEP EXPLORING</p><h2>More to <em>discover.</em></h2></div><a class="case-back" href="../../work/">← All work</a></section>`;
   };
   function initializeClipLibrary(container, feature) {
     const library = container.querySelector('[data-clip-library]');
@@ -419,7 +419,7 @@
       </div>
     </section>
     ${stillGallery({...entry, galleryTitle:'Every angle matters.', galleryIntro:'Selected finished views, anatomy studies, and in-engine development screenshots. Explore the thumbnails and open any image to inspect it.', galleryImages:gallery.map(([src,title,caption])=>({src,title,caption}))},'03')}
-    <section class="case-end"><div><p class="case-kicker">EXPLORE MORE WORK</p><h2>Characters and <em>worlds.</em></h2></div><a class="case-back" href="../../work/index.html">← All work</a></section>`;
+    <section class="case-end"><div><p class="case-kicker">EXPLORE MORE WORK</p><h2>Characters and <em>worlds.</em></h2></div><a class="case-back" href="../../work/">← All work</a></section>`;
   };
   if (!project && galleryProject) {
     document.title = `${galleryProject.title} — Jaydn Nickie`;
@@ -469,7 +469,7 @@
     <section class="case-section" aria-label="Illustrated source reference"><div class="case-section-topline"><span>03 / THE ORIGINAL REFERENCE</span><small>Illustrated concept, artist credit pending</small></div>
       <div class="case-duo">${reference}<div class="case-ref-details"><p class="case-kicker">FROM REFERENCE TO MODEL</p><h3>Preserve the personality.</h3><p>${escapeHtml(project.closing)}</p><p><strong>Attribution note:</strong> The 3D adaptation is my work; the original 2D character concept is not. ${sourceCredit}</p></div></div>
     </section>
-    <section class="case-end"><div><p class="case-kicker">MORE TO EXPLORE</p><h2>Different projects.<br><em>One creative practice.</em></h2></div><a href="../../work/index.html" class="case-back">← Return to all work</a></section>`;
+    <section class="case-end"><div><p class="case-kicker">MORE TO EXPLORE</p><h2>Different projects.<br><em>One creative practice.</em></h2></div><a href="../../work/" class="case-back">← Return to all work</a></section>`;
 
   initHeroMotion(root);
   initProjectNeighbours(root);

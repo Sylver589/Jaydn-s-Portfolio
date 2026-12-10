@@ -18,14 +18,14 @@
   <link rel="stylesheet" href="style.css">
   <script src="js/content.js" defer></script>
   <script src="js/app.js" defer></script>
-<link rel="icon" type="image/png" href="assets/jaydn-logo-transparent.png"><link rel="shortcut icon" href="assets/jaydn-logo-transparent.ico"></head>
+<link rel="icon" type="image/png" href="assets/jaydn-logo-transparent.png"><link rel="shortcut icon" href="assets/jaydn-logo-transparent.ico"><script>/* Keep previously shared index.html links working while displaying the clean directory URL. */(()=>{if(/^https?:$/.test(location.protocol)&&location.pathname.endsWith('/index.html'))history.replaceState(history.state,'',location.pathname.slice(0,-10)+location.search+location.hash);})();</script></head>
 <body>
   <a class="skip-link" href="#selected-work">Skip to work</a>
   <header class="site-header" id="site-header">
     <div class="header-inner wrap wide">
       <a href="#top" class="brand" aria-label="Jaydn Nickie — back to top"><span class="brand-lockup"><img class="brand-logo" id="brand-logo" src="assets/Asset 1@3x-8.png" alt="" width="38" height="48" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="brand-mark" hidden>J<span>.</span>N</span></span><span class="brand-caption">JAYDN NICKIE</span></a>
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="work/index.html">Work</a>
+        <a href="work/">Work</a>
         <a href="#sylver-soul">Sylver Soul</a>
         <a href="#about">About</a>
         <a href="#contact" class="nav-contact">Let's talk <span aria-hidden="true">↗</span></a>
@@ -35,7 +35,7 @@
       </button>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
-      <a href="work/index.html">Work <span aria-hidden="true">↗</span></a>
+      <a href="work/">Work <span aria-hidden="true">↗</span></a>
       <a href="#sylver-soul">Sylver Soul <span aria-hidden="true">↗</span></a>
       <a href="#about">About <span aria-hidden="true">↗</span></a>
       <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
@@ -98,7 +98,7 @@
             <h3>There's more to <em>explore.</em></h3>
             <p>More characters, original worlds, technical systems, commissions, and the stories behind them.</p>
           </div>
-          <a class="button button-primary selected-work-cta" href="work/index.html" aria-label="Explore the full portfolio gallery">Explore More <span aria-hidden="true">↗</span></a>
+          <a class="button button-primary selected-work-cta" href="work/" aria-label="Explore the full portfolio gallery">Explore More <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -157,7 +157,7 @@
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
     <button type="button" id="dialog-close" class="dialog-close" aria-label="Close project details">✕</button>
     <div class="dialog-art" id="dialog-art"></div>
-    <div class="dialog-body"><p class="section-kicker" id="dialog-subtitle"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="dialog-meta" id="dialog-meta"></div><p class="dialog-footnote" id="dialog-footnote"></p><a class="dialog-case-link" id="dialog-case-link" href="work/index.html">Explore full project ↗</a></div>
+    <div class="dialog-body"><p class="section-kicker" id="dialog-subtitle"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="dialog-meta" id="dialog-meta"></div><p class="dialog-footnote" id="dialog-footnote"></p><a class="dialog-case-link" id="dialog-case-link" href="work/">Explore full project ↗</a></div>
   </dialog>
 </body>
 </html>

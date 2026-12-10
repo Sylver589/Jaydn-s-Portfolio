@@ -15,7 +15,7 @@
   }
   function render(){
     const visible = projects.filter(p=>selected==='All work' || (p.disciplines||[]).includes(selected) || p.collection===selected);
-    grid.innerHTML = visible.map((p,i)=>`<a class="work-page-card" href="../projects/${encodeURIComponent(p.hrefId || p.id)}/index.html" aria-label="View ${esc(p.title)} project"><div class="work-page-card-media">${media(p)}</div><div class="work-page-card-info"><span class="work-page-card-num">${String(i+1).padStart(2,'0')} / ${String(visible.length).padStart(2,'0')}</span><div><span class="work-page-card-type">${esc(p.subtitle)}</span><h2>${esc(p.title)}</h2><p>${esc(p.teaser || p.description)}</p></div><span class="work-card-arrow" aria-hidden="true">↗</span></div></a>`).join('');
+    grid.innerHTML = visible.map((p,i)=>`<a class="work-page-card" href="../projects/${encodeURIComponent(p.hrefId || p.id)}/" aria-label="View ${esc(p.title)} project"><div class="work-page-card-media">${media(p)}</div><div class="work-page-card-info"><span class="work-page-card-num">${String(i+1).padStart(2,'0')} / ${String(visible.length).padStart(2,'0')}</span><div><span class="work-page-card-type">${esc(p.subtitle)}</span><h2>${esc(p.title)}</h2><p>${esc(p.teaser || p.description)}</p></div><span class="work-card-arrow" aria-hidden="true">↗</span></div></a>`).join('');
     document.getElementById('work-total').textContent=`${visible.length} / ${projects.length} PROJECTS`;
     const status=document.getElementById('work-filter-status');
     if (status) status.textContent = selected==='All work'

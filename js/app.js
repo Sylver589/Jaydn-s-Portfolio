@@ -322,7 +322,7 @@
       const source = selfPoster.querySelector('source');
       source?.addEventListener('error', () => card.classList.add('video-preview-unavailable'));
     }
-    card.addEventListener('click', () => { if (project.comparison && !project.artworkVideo) window.location.href = `projects/${encodeURIComponent(project.id)}/index.html`; else openProject(project); });
+    card.addEventListener('click', () => { if (project.comparison && !project.artworkVideo) window.location.href = `projects/${encodeURIComponent(project.id)}/`; else openProject(project); });
     card.addEventListener('pointerenter', event => {if (event.pointerType === 'mouse') startPreview(card);});
     card.addEventListener('pointerleave', stopPreview);
     // Keep preview still when keyboard focusing; activation opens the media player.
@@ -374,7 +374,7 @@
   filterRow.append(galleryCount);
   $$('.filter-button').forEach(btn => btn.addEventListener('click',() => filterProjects(btn.dataset.filter)));
   // The production detail page is still in development: make the CTA transparent.
-  $('#sylver-work-button').addEventListener('click',() => { window.location.href = 'under-construction/index.html?section=sylver-soul'; });
+  $('#sylver-work-button').addEventListener('click',() => { window.location.href = 'under-construction/?section=sylver-soul'; });
   renderProjects();
   // The full-gallery CTA is authored in HTML so it works even without JavaScript.
   document.addEventListener('visibilitychange',() => {if(document.hidden) stopPreview();});
@@ -435,7 +435,7 @@
       return el;
     }));
     const fullCaseLink = $('#dialog-case-link');
-    if (fullCaseLink) { fullCaseLink.href = `projects/${encodeURIComponent(project.hrefId || project.id)}/index.html`; fullCaseLink.textContent = `Explore ${project.title} case study ↗`; }
+    if (fullCaseLink) { fullCaseLink.href = `projects/${encodeURIComponent(project.hrefId || project.id)}/`; fullCaseLink.textContent = `Explore ${project.title} case study ↗`; }
     $('#dialog-footnote').textContent = project.visualStatus === 'placeholder'
       ? 'Temporary conceptual art. Original renders and process material will be added during the content pass.'
       : 'Selected original project media. Expanded breakdowns and credits will be added in the next phase.';
